@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEase | Smart & Modern Parking Slot Booking</title>
+    <meta name="description" content="Book your parking slot online in seconds. Real-time availability, secure payments, and smart parking dashboard.">
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Link to Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+        <p class="loader-text">Loading ParkEase...</p>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header & Navigation Bar -->
+    <header class="header">
+        <div class="container navbar-container">
+            <a href="#home" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <line x1="9" y1="17" x2="9" y2="7" />
+                    <path d="M9 7h4a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9" />
+                </svg>
+                <span>Park<span>Ease</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#parking-map" class="nav-link">Parking Slots</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn btn-primary btn-login" id="btn-login-modal">Login</button>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle mobile menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg">
+            <!-- Modern abstract smart graphics representing a parking grid -->
+            <div class="grid-lines"></div>
+            <div class="glow-orb glow-1"></div>
+            <div class="glow-orb glow-2"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge">🚀 Smart Parking Platform</span>
+                <h1 class="hero-title">Find Your Perfect Parking Spot in <span class="text-gradient">Seconds</span></h1>
+                <p class="hero-desc">Experience frictionless city parking. Check live availability, pre-book slots, pay digitally, and navigate directly to your reserved space.</p>
+                <div class="hero-actions">
+                    <a href="#parking-map" class="btn btn-primary btn-large">Book Parking</a>
+                    <a href="#search-section" class="btn btn-secondary btn-large">View Slots</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <!-- Floating mockup of Smart App showing slots -->
+                <div class="smart-mockup float-animation">
+                    <div class="mockup-header">
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-search">ParkEase Live Map</div>
+                    </div>
+                    <div class="mockup-grid-demo">
+                        <div class="demo-slot booked">A1</div>
+                        <div class="demo-slot available">A2</div>
+                        <div class="demo-slot selected animate-pulse">A3</div>
+                        <div class="demo-slot available">A4</div>
+                        <div class="demo-slot booked">B1</div>
+                        <div class="demo-slot available">B2</div>
+                    </div>
+                    <div class="mockup-footer">
+                        <span>● Live Updates</span>
+                        <span class="time-stamp" id="hero-clock">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Dashboard Row (within Hero for immediate visual impact) -->
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-total">15</h3>
+                        <p>Total Slots</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-available">15</h3>
+                        <p>Available Slots</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-booked">0</h3>
+                        <p>Booked Slots</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-customers">1,248+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Features Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Why Choose Us</span>
+                <h2>Smarter Parking Solutions</h2>
+                <p>We combine technology with convenience to redefine urban mobility. Say goodbye to parking circle-runs.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>Time Saving</h3>
+                    <p>Pre-book in 10 seconds. Save up to 20 minutes of searching time on every trip you make.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>Secure Parking</h3>
+                    <p>24/7 high-definition CCTV security surveillance and smart barrier access gates at all slot entryways.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M12 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>Simple tap interface designed for maximum accessibility on mobile and desktop viewports.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Live Availability</h3>
+                    <p>IoT sensor technology detects vehicle presence and updates available slots dynamically.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Digital Payment</h3>
+                    <p>Multiple dynamic payment choices: secure cards, local UPI apps, and digital wallets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Live Interactive Layout Section -->
+    <section id="parking-map" class="live-layout-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Real-Time Map</span>
+                <h2>Interactive Parking Grid</h2>
+                <p>Select a green slot to start booking, or search for an active reservation below.</p>
+            </div>
+
+            <!-- Search Slot Reservation Panel -->
+            <div id="search-section" class="search-box glass-card">
+                <div class="search-title">🔍 Search Reservation / Check Status</div>
+                <div class="search-inputs">
+                    <input type="text" id="search-query" placeholder="Enter Slot (e.g. A3) or Vehicle Number...">
+                    <button class="btn btn-primary" id="btn-search">Search</button>
+                    <button class="btn btn-secondary" id="btn-clear-search" style="display:none;">Clear</button>
+                </div>
+                <div id="search-results" class="search-results-alert"></div>
+            </div>
+
+            <!-- Live Status Dashboard Card -->
+            <div class="dashboard-row">
+                <div class="dashboard-card glass-card">
+                    <div class="dashboard-head">
+                        <h4>Live Slot Capacity</h4>
+                        <span class="live-pulse">● Live</span>
+                    </div>
+                    <div class="gauge-container">
+                        <div class="gauge-radial-outer">
+                            <svg class="radial-svg" viewBox="0 0 36 36">
+                                <path class="radial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path id="radial-progress" class="radial-progress-bar" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="gauge-val" id="occupancy-val">0%</div>
+                        </div>
+                        <div class="gauge-legend">
+                            <p>Occupancy Rate</p>
+                            <span>Total capacity is calculated in real time based on active reservations.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-grid-wrapper">
+                <!-- Color coding Legend -->
+                <div class="legend-container">
+                    <div class="legend-item"><span class="color-dot available"></span> Available</div>
+                    <div class="legend-item"><span class="color-dot selected"></span> Selected</div>
+                    <div class="legend-item"><span class="color-dot booked"></span> Booked</div>
+                </div>
+
+                <!-- Grid Visual Map layout -->
+                <div class="parking-map-layout glass-card">
+                    <div class="map-gate entry-gate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="gate-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <span>ENTRY GATE</span>
+                    </div>
+                    
+                    <!-- Slot row sections -->
+                    <div class="slot-row" id="row-A">
+                        <span class="row-label">A</span>
+                        <div class="slot-container" id="slots-A">
+                            <!-- JS will inject A1 - A5 -->
+                        </div>
+                    </div>
+                    <div class="slot-row" id="row-B">
+                        <span class="row-label">B</span>
+                        <div class="slot-container" id="slots-B">
+                            <!-- JS will inject B1 - B5 -->
+                        </div>
+                    </div>
+                    <div class="slot-row" id="row-C">
+                        <span class="row-label">C</span>
+                        <div class="slot-container" id="slots-C">
+                            <!-- JS will inject C1 - C5 -->
+                        </div>
+                    </div>
+                    
+                    <div class="map-gate exit-gate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="gate-icon"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>EXIT GATE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form Anchor Panel -->
+            <div id="booking-panel" class="booking-section-wrapper" style="display: none;">
+                <div class="booking-grid-split">
+                    <!-- Form side -->
+                    <div class="booking-form-card glass-card" id="booking-form-anchor">
+                        <div class="card-header">
+                            <h3>📝 Complete Your Booking for Slot <span id="target-slot-display">A1</span></h3>
+                            <p>Verify details and fill out the form below to lock your reservation.</p>
+                        </div>
+                        <form id="booking-form" novalidate>
+                            <input type="hidden" id="selected-slot-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cust-name">Customer Name</label>
+                                    <input type="text" id="cust-name" required placeholder="Enter full name">
+                                    <span class="error-msg" id="err-name">Name is required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-phone">Phone Number</label>
+                                    <input type="tel" id="cust-phone" required placeholder="10-digit number">
+                                    <span class="error-msg" id="err-phone">Enter a valid 10-digit phone number</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="veh-number">Vehicle Number</label>
+                                    <input type="text" id="veh-number" required placeholder="e.g. DL-1CA-1234">
+                                    <span class="error-msg" id="err-veh">Vehicle number is required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="veh-type">Vehicle Type</label>
+                                    <select id="veh-type" required>
+                                        <option value="" disabled selected>Select vehicle</option>
+                                        <option value="Bike">🏍️ Bike Parking</option>
+                                        <option value="Car">🚗 Car Parking</option>
+                                        <option value="SUV">🚙 SUV Parking</option>
+                                        <option value="EV">⚡ EV Charging Spot</option>
+                                    </select>
+                                    <span class="error-msg" id="err-type">Select vehicle type</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="arr-date">Arrival Date</label>
+                                    <input type="date" id="arr-date" required>
+                                    <span class="error-msg" id="err-date">Select arrival date</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="arr-time">Arrival Time</label>
+                                    <input type="time" id="arr-time" required>
+                                    <span class="error-msg" id="err-time">Select arrival time</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-duration">Duration (Hours)</label>
+                                    <input type="number" id="book-duration" min="1" max="24" required placeholder="1-24 hours">
+                                    <span class="error-msg" id="err-duration">Duration must be 1 to 24 hours</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="payment-method">Payment Method</label>
+                                <select id="payment-method" required>
+                                    <option value="" disabled selected>Select Payment Option</option>
+                                    <option value="UPI">UPI / Instant Pay</option>
+                                    <option value="Card">Credit / Debit Card</option>
+                                    <option value="Wallet">Digital Wallet (Paytm/GPay)</option>
+                                </select>
+                                <span class="error-msg" id="err-payment">Select payment method</span>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" class="btn btn-primary" id="btn-submit-booking">Book Now</button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-form">Reset</button>
+                                <button type="button" class="btn btn-danger" id="btn-cancel-select">Cancel Selection</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Side card showing pricing preview -->
+                    <div class="booking-receipt-preview glass-card">
+                        <h4>Booking Estimate</h4>
+                        <hr>
+                        <div class="receipt-row">
+                            <span>Selected Slot:</span>
+                            <strong id="receipt-slot">None</strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Vehicle Category:</span>
+                            <span id="receipt-type">-</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Hourly Rate:</span>
+                            <span id="receipt-rate">-</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Duration Selected:</span>
+                            <span id="receipt-dur">-</span>
+                        </div>
+                        <hr>
+                        <div class="receipt-row total-row">
+                            <span>Estimated Total:</span>
+                            <strong id="receipt-total" class="text-gradient">₹0.00</strong>
+                        </div>
+                        <div class="receipt-note">
+                            * Pricing details are calculated based on slot size and electric charging capabilities if applicable.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Pricing Plans</span>
+                <h2>Flexible & Fair Rates</h2>
+                <p>Pick the category that fits your vehicle. Dynamic scaling depending on parking bay equipment.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card glass-card">
+                    <div class="pricing-badge">Standard</div>
+                    <h3>🏍️ Bike</h3>
+                    <div class="price-val">₹20<span>/ hour</span></div>
+                    <ul class="pricing-features">
+                        <li>Standard Bike Bays</li>
+                        <li>Shaded Parking area</li>
+                        <li>CCTV monitoring</li>
+                        <li>Self-checkout ticket</li>
+                    </ul>
+                    <a href="#parking-map" class="btn btn-secondary">Reserve Bike Bay</a>
+                </div>
+
+                <div class="pricing-card glass-card featured">
+                    <div class="pricing-badge featured-badge">Popular</div>
+                    <h3>🚗 Car</h3>
+                    <div class="price-val">₹50<span>/ hour</span></div>
+                    <ul class="pricing-features">
+                        <li>Spacious Car Slots</li>
+                        <li>Easy entryway access</li>
+                        <li>CCTV + Guard watch</li>
+                        <li>App direction guide</li>
+                    </ul>
+                    <a href="#parking-map" class="btn btn-primary">Reserve Car Bay</a>
+                </div>
+
+                <div class="pricing-card glass-card">
+                    <div class="pricing-badge">Premium</div>
+                    <h3>🚙 SUV</h3>
+                    <div class="price-val">₹80<span>/ hour</span></div>
+                    <ul class="pricing-features">
+                        <li>Extra-Wide Bays</li>
+                        <li>Worry-free door clearance</li>
+                        <li>Valet assist option</li>
+                        <li>App direction guide</li>
+                    </ul>
+                    <a href="#parking-map" class="btn btn-secondary">Reserve SUV Bay</a>
+                </div>
+
+                <div class="pricing-card glass-card ev-card">
+                    <div class="pricing-badge ev-badge">Future Tech</div>
+                    <h3>⚡ EV Charge</h3>
+                    <div class="price-val">₹120<span>/ hour</span></div>
+                    <ul class="pricing-features">
+                        <li>Fast Charging Terminal</li>
+                        <li>Tesla & standard CSS Type-2</li>
+                        <li>Smart Charge Auto-shutoff</li>
+                        <li>Premium wide bays</li>
+                    </ul>
+                    <a href="#parking-map" class="btn btn-primary btn-ev">Reserve EV Bay</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Testimonials</span>
+                <h2>What Our Customers Say</h2>
+                <p>Thousands of drivers use ParkEase daily for quick, secure parking. Read their feedback.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card glass-card">
+                    <div class="user-meta">
+                        <div class="user-avatar bg-gradient-1">AR</div>
+                        <div class="user-info">
+                            <h4>Amit Roy</h4>
+                            <span class="user-title">Daily Commuter</span>
+                        </div>
+                    </div>
+                    <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="feedback-text">"ParkEase is an absolute lifesaver. Finding a spot near Connaught Place used to take 25 minutes. Now I book on my way and drive straight in."</p>
+                </div>
+
+                <div class="review-card glass-card">
+                    <div class="user-meta">
+                        <div class="user-avatar bg-gradient-2">SM</div>
+                        <div class="user-info">
+                            <h4>Sneha Mehta</h4>
+                            <span class="user-title">Tesla Model 3 Owner</span>
+                        </div>
+                    </div>
+                    <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="feedback-text">"The dedicated EV spots are amazing. Being able to secure a slot with high-speed DC charging in advance solves my range anxiety completely."</p>
+                </div>
+
+                <div class="review-card glass-card">
+                    <div class="user-meta">
+                        <div class="user-avatar bg-gradient-3">KD</div>
+                        <div class="user-info">
+                            <h4>Karan Dua</h4>
+                            <span class="user-title">Weekend Traveler</span>
+                        </div>
+                    </div>
+                    <div class="star-rating">⭐⭐⭐⭐☆</div>
+                    <p class="feedback-text">"Seamless digital payment process and clear instructions. The real-time occupancy gauge made it clear that I needed to book right away!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Got questions about booking, payments, or security? We've got you covered.</p>
+            </div>
+
+            <div class="faq-accordion-wrapper">
+                <div class="faq-item glass-card">
+                    <button class="faq-trigger">
+                        <span>How early can I book a parking slot?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>You can book slots up to 24 hours in advance. Simply select the date, preferred time, and booking duration in our interactive grid portal.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-trigger">
+                        <span>What happens if I arrive late to my booking?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>We hold your slot for up to 15 minutes after your chosen arrival time. After 15 minutes, your reservation may be auto-cancelled to allow other drivers to use the slot.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-trigger">
+                        <span>Can I cancel or reschedule my booking?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes! You can search for your booking using the status search tool and click "Cancel Reservation" to free up the slot immediately. Cancellations are free up to 1 hour before arrival.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-trigger">
+                        <span>Are EV charging cables provided at the spot?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, all EV Charging Slots feature type-2 CSS charging cables suitable for popular electric cars, bikes, and SUVs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Get in Touch</span>
+                <h2>Contact Our Support</h2>
+                <p>Have issues with parking gates or billing? Speak to our local team 24/7.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Info cards & Google Map -->
+                <div class="contact-info-panel">
+                    <div class="info-card glass-card">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>Corporate Office</h4>
+                            <p>12th Floor, Cyber Hub Tower C, DLF Phase 3, Gurugram, HR - 122002</p>
+                        </div>
+                    </div>
+                    <div class="info-card glass-card">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <h4>Helpline Phone</h4>
+                            <p>+91 (800) 555-PARK (7275)</p>
+                        </div>
+                    </div>
+                    <div class="info-card glass-card">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <h4>Email Support</h4>
+                            <p>support@parkease-demo.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulated interactive Google Map embed with premium styles -->
+                    <div class="map-embed-wrapper glass-card">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14028.583569722363!2d77.08630713950192!3d28.49012019999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d193853f65e23%3A0xe54dcf9c4b7863!2sCyber%20Hub!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="240" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="contact-form-card glass-card">
+                    <h3>Send Us a Message</h3>
+                    <form id="contact-form" onsubmit="event.preventDefault(); alert('Message sent! Thank you for contacting ParkEase support.'); this.reset();">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" required placeholder="Amit Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" required placeholder="amit@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-msg">Message</label>
+                            <textarea id="contact-msg" rows="5" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="#home" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <line x1="9" y1="17" x2="9" y2="7" />
+                        <path d="M9 7h4a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9" />
+                    </svg>
+                    <span>Park<span>Ease</span></span>
+                </a>
+                <p class="footer-desc">Redefining metropolitan mobility by making city vehicle parking organized, searchable, and fully electronic.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home Base</a></li>
+                    <li><a href="#about">About Service</a></li>
+                    <li><a href="#parking-map">Parking Layout</a></li>
+                    <li><a href="#pricing">Tariff System</a></li>
+                    <li><a href="#reviews">User Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#parking-map">Standard Cars</a></li>
+                    <li><a href="#parking-map">Electric Vehicle Charging</a></li>
+                    <li><a href="#parking-map">Two-Wheeler Spaces</a></li>
+                    <li><a href="#parking-map">Valet Assistance</a></li>
+                    <li><a href="#about">Enterprise Solutions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Reach Us</h4>
+                <ul class="footer-contacts">
+                    <li>📞 +91 800 555 7275</li>
+                    <li>✉️ support@parkease-demo.com</li>
+                    <li>📍 Cyber Hub, Sector 24, Gurugram, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 ParkEase Inc. Designed and implemented for Smart City Academics. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal Popup -->
+    <div id="booking-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card scale-up">
+            <div class="success-animation-wrapper">
+                <svg class="checkmark-svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-kick" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            
+            <h2>🎉 Booking Confirmed!</h2>
+            <p class="modal-success-sub">Your parking slot is locked and ready for occupancy.</p>
+            
+            <div class="receipt-box">
+                <div class="receipt-item">
+                    <span>Booking ID:</span>
+                    <strong id="m-booking-id" class="text-gradient">PE-987213</strong>
+                </div>
+                <div class="receipt-item">
+                    <span>Parking Slot:</span>
+                    <strong id="m-slot-number">B3</strong>
+                </div>
+                <div class="receipt-item">
+                    <span>Vehicle Info:</span>
+                    <span id="m-vehicle-number">DL-9C-4321</span>
+                </div>
+                <div class="receipt-item">
+                    <span>Arrival Time:</span>
+                    <span id="m-time">08 Jul, 23:45</span>
+                </div>
+                <div class="receipt-item">
+                    <span>Duration:</span>
+                    <span id="m-duration">3 Hours</span>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="btn-close-modal">Got it, thanks!</button>
+                <button class="btn btn-secondary" id="btn-cancel-reservation">Cancel Reservation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card login-box scale-up">
+            <button class="modal-close-x" id="btn-close-login-x">&times;</button>
+            <h2>Welcome Back</h2>
+            <p>Access your dashboard and active bookings.</p>
+            
+            <form id="login-form" onsubmit="event.preventDefault(); alert('Login simulated successfully!'); document.getElementById('login-modal').style.display='none';">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <input type="password" id="login-pass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Sign In</button>
+            </form>
+            <div class="login-footer-text">
+                Don't have an account? <a href="#" onclick="alert('Sign up simulation.');">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Scroll back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="12" y1="19" x2="12" y2="5"/>
+            <polyline points="5 12 12 5 19 12"/>
+        </svg>
+    </button>
+
+    <!-- Link to Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
